@@ -1,0 +1,52 @@
+﻿DROP TABLE
+SELECT 43
+DROP TABLE
+SELECT 4
+DROP TABLE
+SELECT 42
+DROP TABLE
+SELECT 75
+DELETE 7
+INSERT 0 7
+   target_table    |           rule_name            | action_type | rows_touched 
+-------------------+--------------------------------+-------------+--------------
+ int.int_products  | trim_and_upper_product_code    | FIX         |            2
+ int.int_products  | default_empty_category         | FIX         |            2
+ int.int_products  | strip_currency_from_unit_price | FIX         |            2
+ int.int_products  | dedup_product_code             | DEDUP       |            1
+ int.int_customers | uppercase_customer_type        | FIX         |           27
+ int.int_customers | clean_customer_id_number       | FIX         |            2
+ int.int_customers | dedup_customer_id              | DEDUP       |            1
+(7 rows)
+
+UPDATE 0
+UPDATE 3
+INSERT 0 5
+DROP TABLE
+CREATE TABLE
+DO
+  watermark_before   |   watermark_after   | rows_picked_up | rows_rejected | rows_deduped | rows_inserted | rows_updated 
+---------------------+---------------------+----------------+---------------+--------------+---------------+--------------
+ 2026-05-07 17:55:31 | 2026-05-16 17:40:59 |             69 |             0 |            0 |            69 |            0
+(1 row)
+
+ product_key | product_code |       product_name       | unit_price |     valid_from      |      valid_to       | is_current 
+-------------+--------------+--------------------------+------------+---------------------+---------------------+------------
+           3 | BK-0003      | PE Shirt                 |     350.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f
+          41 | BK-0003      | PE Shirt                 |     380.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t
+          21 | CN-0001      | Rice Meal, Chicken Adobo |      85.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f
+          43 | CN-0001      | Rice Meal, Chicken Adobo |      95.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t
+          32 | CN-0012      | Bottled Water, 500 ml    |      20.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f
+          44 | CN-0012      | Bottled Water, 500 ml    |      25.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t
+(6 rows)
+
+ product_code | product_key | dim_price |     valid_from      |      valid_to       | is_current | fact_rows |    earliest_sale    |     latest_sale     | net_sales 
+--------------+-------------+-----------+---------------------+---------------------+------------+-----------+---------------------+---------------------+-----------
+ BK-0003      |           3 |    350.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f          |       280 | 2025-08-04 15:49:16 | 2026-05-12 13:07:56 | 102795.00
+ BK-0003      |          41 |    380.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t          |         2 | 2026-05-16 11:12:49 | 2026-05-16 14:34:56 |    760.00
+ CN-0001      |          21 |     85.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f          |       471 | 2025-08-04 11:59:31 | 2026-05-14 16:50:24 |  43860.00
+ CN-0001      |          43 |     95.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t          |         4 | 2026-05-15 13:10:36 | 2026-05-16 17:29:19 |    380.00
+ CN-0012      |          32 |     20.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f          |       527 | 2025-08-04 09:36:18 | 2026-05-14 16:50:24 |  15700.00
+ CN-0012      |          44 |     25.00 | 2026-05-15 06:00:00 | 9999-12-31 00:00:00 | t          |         2 | 2026-05-15 12:33:14 | 2026-05-15 15:46:33 |     75.00
+(6 rows)
+

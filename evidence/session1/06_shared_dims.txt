@@ -1,0 +1,30 @@
+﻿INSERT 0 5
+INSERT 0 12
+INSERT 0 70
+    shared_table    | row_count 
+--------------------+-----------
+ shared.dim_college |         5
+ shared.dim_program |        12
+ shared.dim_student |        70
+ shared.dim_term    |         4
+(4 rows)
+
+ total_student_buyers | matched_in_dim_student | not_in_dim_student 
+----------------------+------------------------+--------------------
+                   57 |                     55 |                  2
+(1 row)
+
+ customer_id | student_id |     full_name      | program_code | college_code 
+-------------+------------+--------------------+--------------+--------------
+ C0056       | S2023118   |                    |              | 
+ C0057       | S2022045   |                    |              | 
+ C0001       | S2024064   | Camille Marquez    | ABELS        | CAL
+ C0002       | S2024025   | Daniel Ocampo      | BSA          | CBA
+ C0003       | S2024007   | Juan Reyes         | BSIS         | CCS
+ C0004       | S2024036   | Francis Villanueva | BSCS         | CCS
+ C0005       | S2024033   | Gabriel Villanueva | BSME         | CoE
+ C0006       | S2024070   | Samantha Flores    | BSA          | CBA
+ C0007       | S2024004   | Camille Aguilar    | ABELS        | CAL
+ C0008       | S2024024   | Isabel Lim         | BSME         | CoE
+(10 rows)
+

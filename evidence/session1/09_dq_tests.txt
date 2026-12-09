@@ -1,0 +1,35 @@
+﻿DO
+ test_id |               test_name               | test_category | rows_failed | status |                                             details                                             
+---------+---------------------------------------+---------------+-------------+--------+-------------------------------------------------------------------------------------------------
+       1 | fct_sales_required_fields_not_null    | completeness  |           0 | PASS   | Checks no NULL keys, amounts, quantities, or timestamps in mart.fct_sales
+       2 | dim_product_name_and_category_present | completeness  |           0 | PASS   | Checks every product version has a non-empty name and category (Uncategorized fallback applied)
+       3 | fct_sales_valid_ranges_and_txn_type   | validity      |           0 | PASS   | Checks quantity>0, unit_price>0, discount>=0, line_amount>0, txn_type in (SALE, REFUND)
+       4 | shared_dims_class_standards           | validity      |           0 | PASS   | Checks student_id format S+7 digits and exactly 5 standard colleges
+       5 | fct_sales_unique_receipt_line_grain   | uniqueness    |           0 | PASS   | Checks one row per (receipt_no, line_no) in mart.fct_sales
+       6 | dim_product_single_current_version    | uniqueness    |           0 | PASS   | Checks each product_code has exactly one is_current = true row
+       7 | fct_sales_math_and_fk_consistency     | consistency   |           0 | PASS   | Checks line_amount formula and referential + SCD2 period integrity
+       8 | audit_totals_source_equals_warehouse  | consistency   |           0 | PASS   | Checks source rows/pesos reconcile exactly with mart.fct_sales + rejects + dedups
+(8 rows)
+
+     reject_reason     | rejected_rows 
+-----------------------+---------------
+ line_total_mismatch   |             4
+ unknown_product_code  |             4
+ non_positive_quantity |             3
+ invalid_quantity      |             2
+ invalid_sold_at       |             2
+ unknown_branch_code   |             2
+ invalid_txn_type      |             1
+ missing_product_code  |             1
+ missing_sold_at       |             1
+(9 rows)
+
+ rej_id |       receipt_no       | line_no |       sold_at       | branch_code | product_code | txn_type | quantity | unit_price | line_total |     reject_reason     
+--------+------------------------+---------+---------------------+-------------+--------------+----------+----------+------------+------------+-----------------------
+      1 | CNT-TYK-20260331-0002  | 2       | 2026-03-31 09:24:41 | CNT-TYK     | BK-0000      | SALE     | 2        | 40.00      | 80.00      | unknown_product_code
+      2 | BKS-QPAV-20250804-0005 | 2       | N/A                 | BKS-QPAV    | BK-0007      | SALE     | 1        | 55.00      | 55.00      | invalid_sold_at
+      3 | BKS-QPAV-20260309-0003 | 2       | 2026-03-09 08:42:10 | CNT-XXX     | BK-0008      | SALE     | 2        | 45.00      | 90.00      | unknown_branch_code
+      4 | BKS-MAIN-20250804-0007 | 3       | 2025-08-04 16:42:48 | BKS-MAIN    | BK-0009      | SALE     |          | 15.00      | 30.00      | invalid_quantity
+      5 | BKS-QPAV-20260217-0004 | 1       | 2026-02-17 08:40:13 | BKS-QPAV    | BK-0012      | SALE     | -1       | 1250.00    | 2500.00    | non_positive_quantity
+(5 rows)
+

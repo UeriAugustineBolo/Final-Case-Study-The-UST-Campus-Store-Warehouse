@@ -1,0 +1,6 @@
+﻿DO
+ source_raw_rows | cl_new_rows | re_new_rows | duplicate_rows_removed | rejected_rows | cl_deleted_from_src_rows | expected_fct_rows | fct_sales_rows | row_diff | source_raw_pesos | rejected_pesos | duplicate_pesos_removed | cl_net_pesos | re_new_pesos | expected_fct_gross_pesos | fct_gross_pesos | peso_diff | fct_sale_pesos | fct_refund_pesos | fct_net_sales_pesos 
+-----------------+-------------+-------------+------------------------+---------------+--------------------------+-------------------+----------------+----------+------------------+----------------+-------------------------+--------------+--------------+--------------------------+-----------------+-----------+----------------+------------------+---------------------
+            9074 |         208 |           0 |                     16 |            21 |                        1 |              9244 |           9244 |        0 |       1544509.90 |        6400.00 |                 2860.80 |     24161.00 |         0.00 |               1559410.10 |      1559410.10 |      0.00 |     1543785.80 |         15624.30 |          1528161.50
+(1 row)
+

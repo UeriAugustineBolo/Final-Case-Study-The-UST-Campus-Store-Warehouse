@@ -1,0 +1,44 @@
+﻿DROP TABLE
+SELECT 22
+DROP TABLE
+CREATE TABLE
+INSERT 0 5
+DROP TABLE
+SELECT 12
+DROP TABLE
+SELECT 70
+DROP TABLE
+SELECT 30
+CREATE TABLE
+DELETE 0
+DROP TABLE
+SELECT 106
+INSERT 0 11
+DROP TABLE
+SELECT 88
+            raw_college             | college_code 
+------------------------------------+--------------
+ CAL                                | CAL
+ Coll. of Arts & Letters            | CAL
+ College of Arts & Letters          | CAL
+ College of Arts and Letters        | CAL
+ COLLEGE OF ARTS AND LETTERS        | CAL
+ CBA                                | CBA
+ College of Business Admin.         | CBA
+ college of business administration | CBA
+ College of Business Administration | CBA
+ CCS                                | CCS
+ Coll. of Computer Studies          | CCS
+ college of computer studies        | CCS
+ College of Computer Studies        | CCS
+ COLLEGE OF COMPUTER STUDIES        | CCS
+ CoE                                | CoE
+ Coll. of Engineering               | CoE
+ College of Engineering             | CoE
+ COLLEGE OF ENGINEERING             | CoE
+ Coll. of Science                   | CoS
+ college of science                 | CoS
+ College of Science                 | CoS
+ COLLEGE OF SCIENCE                 | CoS
+(22 rows)
+

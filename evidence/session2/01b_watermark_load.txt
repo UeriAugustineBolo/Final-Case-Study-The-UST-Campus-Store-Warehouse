@@ -1,0 +1,8 @@
+﻿DROP TABLE
+CREATE TABLE
+DO
+  watermark_before   |   watermark_after   | rows_picked_up | rows_rejected | rows_deduped | rows_inserted | rows_updated 
+---------------------+---------------------+----------------+---------------+--------------+---------------+--------------
+ 2026-04-30 16:58:03 | 2026-05-07 17:55:31 |            195 |             1 |            1 |           188 |            5
+(1 row)
+

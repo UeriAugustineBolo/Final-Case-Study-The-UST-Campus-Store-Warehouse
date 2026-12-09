@@ -1,0 +1,43 @@
+﻿CREATE TABLE
+INSERT 0 4
+DO
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+=== As table owner (postgres - bypasses RLS) ===
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ postgres     |         9359 |        1541594.50
+(1 row)
+
+=== As mgr_bks_main (BKS-MAIN only) ===
+SET
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ mgr_bks_main |         1915 |         615484.50
+(1 row)
+
+ branch_code | rows | net_sales 
+-------------+------+-----------
+ BKS-MAIN    | 1915 | 615484.50
+(1 row)
+
+RESET
+=== As mgr_cnt_carp (CNT-CARP only) ===
+SET
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ mgr_cnt_carp |         2716 |         170271.00
+(1 row)
+
+ branch_code | rows | net_sales 
+-------------+------+-----------
+ CNT-CARP    | 2716 | 170271.00
+(1 row)
+
+RESET

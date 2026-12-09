@@ -1,0 +1,25 @@
+﻿CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+     table_name     | src_rows | stg_rows 
+--------------------+----------+----------
+ academic_calendar  |        3 |        3
+ branches           |        4 |        4
+ customers          |       76 |       76
+ enroll_courses     |       33 |       33
+ enroll_enrollments |      106 |      106
+ enroll_students    |       73 |       73
+ products           |       41 |       41
+ sales              |     8815 |     8815
+(8 rows)
+
+  source_name   |    watermark_ts     
+----------------+---------------------
+ mart.fct_sales | 2026-04-30 16:58:03
+ stg.stg_sales  | 2026-04-30 16:58:03
+(2 rows)
+

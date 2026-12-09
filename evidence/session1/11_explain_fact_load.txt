@@ -1,0 +1,43 @@
+﻿                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Hash Left Join  (cost=86.57..659.12 rows=1028 width=188) (actual time=0.456..12.492 rows=8780.00 loops=1)
+   Hash Cond: (s.customer_id = c.customer_id)
+   Buffers: shared hit=155
+   ->  Hash Join  (cost=65.10..634.92 rows=1028 width=216) (actual time=0.414..10.367 rows=8780.00 loops=1)
+         Hash Cond: (s.branch_code = b.branch_code)
+         Buffers: shared hit=154
+         ->  Hash Join  (cost=43.62..610.73 rows=1028 width=244) (actual time=0.346..7.980 rows=8780.00 loops=1)
+               Hash Cond: ((s.sold_at)::date = d.full_date)
+               Buffers: shared hit=153
+               ->  Hash Join  (cost=21.25..585.50 rows=1028 width=236) (actual time=0.141..5.300 rows=8780.00 loops=1)
+                     Hash Cond: (s.product_code = p.product_code)
+                     Join Filter: ((s.sold_at >= p.valid_from) AND (s.sold_at < p.valid_to))
+                     Buffers: shared hit=149
+                     ->  Seq Scan on int_sales s  (cost=0.00..185.00 rows=3700 width=264) (actual time=0.067..1.388 rows=8780.00 loops=1)
+                           Buffers: shared hit=148
+                     ->  Hash  (cost=15.00..15.00 rows=500 width=52) (actual time=0.040..0.041 rows=40.00 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on dim_product p  (cost=0.00..15.00 rows=500 width=52) (actual time=0.019..0.026 rows=40.00 loops=1)
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=15.50..15.50 rows=550 width=12) (actual time=0.186..0.187 rows=365.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=4
+                     ->  Seq Scan on dim_date d  (cost=0.00..15.50 rows=550 width=12) (actual time=0.017..0.117 rows=365.00 loops=1)
+                           Buffers: shared hit=4
+         ->  Hash  (cost=15.10..15.10 rows=510 width=36) (actual time=0.054..0.058 rows=4.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on dim_branch b  (cost=0.00..15.10 rows=510 width=36) (actual time=0.038..0.039 rows=4.00 loops=1)
+                     Buffers: shared hit=1
+   ->  Hash  (cost=15.10..15.10 rows=510 width=36) (actual time=0.033..0.034 rows=76.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 12kB
+         Buffers: shared hit=1
+         ->  Seq Scan on dim_customer c  (cost=0.00..15.10 rows=510 width=36) (actual time=0.014..0.020 rows=76.00 loops=1)
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=548
+ Planning Time: 15.251 ms
+ Execution Time: 13.972 ms
+(39 rows)
+

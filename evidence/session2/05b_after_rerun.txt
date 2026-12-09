@@ -1,0 +1,34 @@
+﻿DROP TABLE
+SELECT 1
+ phase  | total_rows | gross_pesos | net_sales_pesos | mar17_rows | mar17_net_sales | other_days_rows | other_days_net_sales 
+--------+------------+-------------+-----------------+------------+-----------------+-----------------+----------------------
+ BEFORE |       9345 |  1573327.10 |      1540838.50 |         27 |         6139.00 |            9318 |           1534699.50
+(1 row)
+
+DO
+DO
+ phase | total_rows | gross_pesos | net_sales_pesos | mar17_rows | mar17_net_sales | other_days_rows | other_days_net_sales 
+-------+------------+-------------+-----------------+------------+-----------------+-----------------+----------------------
+ AFTER |       9345 |  1573327.10 |      1540838.50 |         27 |         6139.00 |            9318 |           1534699.50
+(1 row)
+
+ branch_code | rows_2026_03_17 | net_sales_2026_03_17 
+-------------+-----------------+----------------------
+ BKS-MAIN    |               7 |              4007.00
+ BKS-QPAV    |               4 |              1084.00
+ CNT-TYK     |              16 |              1048.00
+(3 rows)
+
+       receipt_no       | line_no |     deleted_at      | present_in_fct_sales 
+------------------------+---------+---------------------+----------------------
+ CNT-CARP-20260514-0004 |       1 | 2026-05-14 18:54:00 | f
+ CNT-TYK-20260513-0002  |       1 | 2026-05-14 18:57:00 | f
+ CNT-CARP-20260506-0005 |       1 | 2026-05-14 19:00:00 | f
+(3 rows)
+
+DO
+ source_raw_rows | cl_new_rows | re_new_rows | duplicate_rows_removed | rejected_rows | cl_deleted_from_src_rows | expected_fct_rows | fct_sales_rows | row_diff | source_raw_pesos | rejected_pesos | duplicate_pesos_removed | cl_net_pesos | re_new_pesos | expected_fct_gross_pesos | fct_gross_pesos | peso_diff | fct_sale_pesos | fct_refund_pesos | fct_net_sales_pesos 
+-----------------+-------------+-------------+------------------------+---------------+--------------------------+-------------------+----------------+----------+------------------+----------------+-------------------------+--------------+--------------+--------------------------+-----------------+-----------+----------------+------------------+---------------------
+            9175 |         208 |           0 |                     16 |            21 |                        1 |              9345 |           9345 |        0 |       1558426.90 |        6400.00 |                 2860.80 |     24161.00 |         0.00 |               1573327.10 |      1573327.10 |      0.00 |     1557082.80 |         16244.30 |          1540838.50
+(1 row)
+

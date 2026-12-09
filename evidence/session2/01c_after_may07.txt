@@ -1,0 +1,11 @@
+﻿      receipt_no       | line_no | quantity | discount_amount | line_amount |  source_updated_at  
+-----------------------+---------+----------+-----------------+-------------+---------------------
+ CNT-TYK-20260427-0006 |       1 |        2 |            0.00 |      170.00 | 2026-05-04 09:10:05
+(1 row)
+
+DO
+ source_raw_rows | cl_new_rows | re_new_rows | duplicate_rows_removed | rejected_rows | cl_deleted_from_src_rows | expected_fct_rows | fct_sales_rows | row_diff | source_raw_pesos | rejected_pesos | duplicate_pesos_removed | cl_net_pesos | re_new_pesos | expected_fct_gross_pesos | fct_gross_pesos | peso_diff | fct_sale_pesos | fct_refund_pesos | fct_net_sales_pesos 
+-----------------+-------------+-------------+------------------------+---------------+--------------------------+-------------------+----------------+----------+------------------+----------------+-------------------------+--------------+--------------+--------------------------+-----------------+-----------+----------------+------------------+---------------------
+            9005 |           0 |           0 |                     16 |            21 |                        0 |              8968 |           8968 |        0 |       1533316.90 |        6400.00 |                 2860.80 |         0.00 |         0.00 |               1524056.10 |      1524056.10 |      0.00 |     1509266.80 |         14789.30 |          1494477.50
+(1 row)
+

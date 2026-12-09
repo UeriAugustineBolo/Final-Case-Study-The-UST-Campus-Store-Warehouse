@@ -1,0 +1,8 @@
+﻿DROP TABLE
+CREATE TABLE
+DO
+ last_lsn_before | last_lsn_after | raw_events_new | unique_events_new | inserts_applied | updates_applied | deletes_applied 
+-----------------+----------------+----------------+-------------------+-----------------+-----------------+-----------------
+               0 |       48222510 |            224 |               220 |             210 |               7 |               3
+(1 row)
+

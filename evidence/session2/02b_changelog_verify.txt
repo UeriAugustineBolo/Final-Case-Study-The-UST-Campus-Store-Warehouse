@@ -1,0 +1,26 @@
+﻿                 check                 | count 
+---------------------------------------+-------
+ CNT-CARP-20260506-0005|1 in fct_sales |     0
+(1 row)
+
+       receipt_no       | line_no | deleted_lsn |     deleted_at      
+------------------------+---------+-------------+---------------------
+ CNT-CARP-20260514-0004 |       1 |    48222421 | 2026-05-14 18:54:00
+ CNT-TYK-20260513-0002  |       1 |    48222451 | 2026-05-14 18:57:00
+ CNT-CARP-20260506-0005 |       1 |    48222510 | 2026-05-14 19:00:00
+(3 rows)
+
+DROP TABLE
+CREATE TABLE
+DO
+ last_lsn_before | last_lsn_after | raw_events_new | unique_events_new | inserts_applied | updates_applied | deletes_applied 
+-----------------+----------------+----------------+-------------------+-----------------+-----------------+-----------------
+        48222510 |       48222510 |              0 |                 0 |               0 |               0 |               0
+(1 row)
+
+DO
+ source_raw_rows | cl_new_rows | re_new_rows | duplicate_rows_removed | rejected_rows | cl_deleted_from_src_rows | expected_fct_rows | fct_sales_rows | row_diff | source_raw_pesos | rejected_pesos | duplicate_pesos_removed | cl_net_pesos | re_new_pesos | expected_fct_gross_pesos | fct_gross_pesos | peso_diff | fct_sale_pesos | fct_refund_pesos | fct_net_sales_pesos 
+-----------------+-------------+-------------+------------------------+---------------+--------------------------+-------------------+----------------+----------+------------------+----------------+-------------------------+--------------+--------------+--------------------------+-----------------+-----------+----------------+------------------+---------------------
+            9005 |         208 |           0 |                     16 |            21 |                        1 |              9175 |           9175 |        0 |       1533316.90 |        6400.00 |                 2860.80 |     24161.00 |         0.00 |               1548217.10 |      1548217.10 |      0.00 |     1532772.80 |         15444.30 |          1517328.50
+(1 row)
+

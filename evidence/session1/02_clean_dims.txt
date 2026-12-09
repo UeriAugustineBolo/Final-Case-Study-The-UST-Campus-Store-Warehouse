@@ -1,0 +1,19 @@
+﻿DROP TABLE
+SELECT 4
+DROP TABLE
+SELECT 40
+DROP TABLE
+SELECT 75
+DELETE 0
+INSERT 0 7
+   target_table    |           rule_name            | action_type | rows_touched 
+-------------------+--------------------------------+-------------+--------------
+ int.int_products  | trim_and_upper_product_code    | FIX         |            2
+ int.int_products  | default_empty_category         | FIX         |            2
+ int.int_products  | strip_currency_from_unit_price | FIX         |            2
+ int.int_products  | dedup_product_code             | DEDUP       |            1
+ int.int_customers | uppercase_customer_type        | FIX         |           27
+ int.int_customers | clean_customer_id_number       | FIX         |            2
+ int.int_customers | dedup_customer_id              | DEDUP       |            1
+(7 rows)
+

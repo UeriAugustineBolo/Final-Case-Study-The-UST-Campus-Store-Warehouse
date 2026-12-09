@@ -1,0 +1,82 @@
+﻿                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=1364.91..1959.71 rows=9359 width=176) (actual time=12.996..13.011 rows=40.00 loops=1)
+   Sort Key: ranked.branch_code, ranked.term_code, ranked.sales_rank, ranked.product_code
+   Presorted Key: ranked.branch_code, ranked.term_code
+   Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+   Buffers: shared hit=174
+   ->  Subquery Scan on ranked  (cost=1364.42..1668.56 rows=9359 width=176) (actual time=12.860..12.923 rows=40.00 loops=1)
+         Buffers: shared hit=168
+         ->  WindowAgg  (cost=1364.42..1574.97 rows=9359 width=176) (actual time=12.859..12.918 rows=40.00 loops=1)
+               Window: w1 AS (PARTITION BY prod_sales.branch_code, prod_sales.term_code ORDER BY prod_sales.net_sales ROWS UNBOUNDED PRECEDING)
+               Run Condition: (dense_rank() OVER w1 <= 5)
+               Storage: Memory  Maximum Storage: 17kB
+               Buffers: shared hit=168
+               ->  Sort  (cost=1364.40..1387.79 rows=9359 width=168) (actual time=12.836..12.848 rows=164.00 loops=1)
+                     Sort Key: prod_sales.branch_code, prod_sales.term_code, prod_sales.net_sales DESC
+                     Sort Method: quicksort  Memory: 36kB
+                     Buffers: shared hit=168
+                     ->  Subquery Scan on prod_sales  (cost=630.08..747.07 rows=9359 width=168) (actual time=12.510..12.605 rows=164.00 loops=1)
+                           Buffers: shared hit=165
+                           ->  HashAggregate  (cost=630.08..747.07 rows=9359 width=168) (actual time=12.508..12.590 rows=164.00 loops=1)
+                                 Group Key: b.branch_code, t.term_code, p.product_code, p.product_name
+                                 Batches: 1  Memory Usage: 353kB
+                                 Buffers: shared hit=165
+                                 ->  Hash Join  (cost=66.22..396.11 rows=9359 width=142) (actual time=0.225..7.582 rows=9359.00 loops=1)
+                                       Hash Cond: (f.product_key = p.product_key)
+                                       Buffers: shared hit=165
+                                       ->  Hash Join  (cost=44.98..350.08 rows=9359 width=82) (actual time=0.108..5.635 rows=9359.00 loops=1)
+                                             Hash Cond: (f.term_key = t.term_key)
+                                             Buffers: shared hit=164
+                                             ->  Hash Join  (cost=21.48..301.83 rows=9359 width=54) (actual time=0.061..3.856 rows=9359.00 loops=1)
+                                                   Hash Cond: (f.branch_key = b.branch_key)
+                                                   Buffers: shared hit=163
+                                                   ->  Seq Scan on fct_sales f  (cost=0.00..255.59 rows=9359 width=26) (actual time=0.016..1.071 rows=9359.00 loops=1)
+                                                         Buffers: shared hit=162
+                                                   ->  Hash  (cost=15.10..15.10 rows=510 width=36) (actual time=0.023..0.023 rows=4.00 loops=1)
+                                                         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                         Buffers: shared hit=1
+                                                         ->  Seq Scan on dim_branch b  (cost=0.00..15.10 rows=510 width=36) (actual time=0.015..0.016 rows=4.00 loops=1)
+                                                               Buffers: shared hit=1
+                                             ->  Hash  (cost=16.00..16.00 rows=600 width=36) (actual time=0.031..0.032 rows=4.00 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                   Buffers: shared hit=1
+                                                   ->  Seq Scan on dim_term t  (cost=0.00..16.00 rows=600 width=36) (actual time=0.022..0.023 rows=4.00 loops=1)
+                                                         Buffers: shared hit=1
+                                       ->  Hash  (cost=15.00..15.00 rows=500 width=68) (actual time=0.103..0.104 rows=45.00 loops=1)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                             Buffers: shared hit=1
+                                             ->  Seq Scan on dim_product p  (cost=0.00..15.00 rows=500 width=68) (actual time=0.075..0.082 rows=45.00 loops=1)
+                                                   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=388
+ Planning Time: 14.413 ms
+ Execution Time: 14.034 ms
+(52 rows)
+
+                                                                                              QUERY PLAN                                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=10.81..20.79 rows=164 width=61) (actual time=0.343..0.354 rows=40.00 loops=1)
+   Sort Key: ranked.branch_code, ranked.term_code, ranked.sales_rank, ranked.product_code
+   Presorted Key: ranked.branch_code, ranked.term_code
+   Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+   Buffers: shared hit=11
+   ->  Subquery Scan on ranked  (cost=9.70..15.00 rows=164 width=61) (actual time=0.251..0.308 rows=40.00 loops=1)
+         Buffers: shared hit=5
+         ->  WindowAgg  (cost=9.70..13.36 rows=164 width=61) (actual time=0.251..0.304 rows=40.00 loops=1)
+               Window: w1 AS (PARTITION BY mv_branch_term_product_sales.branch_code, mv_branch_term_product_sales.term_code ORDER BY mv_branch_term_product_sales.net_sales ROWS UNBOUNDED PRECEDING)
+               Run Condition: (dense_rank() OVER w1 <= 5)
+               Storage: Memory  Maximum Storage: 17kB
+               Buffers: shared hit=5
+               ->  Sort  (cost=9.67..10.08 rows=164 width=53) (actual time=0.236..0.244 rows=164.00 loops=1)
+                     Sort Key: mv_branch_term_product_sales.branch_code, mv_branch_term_product_sales.term_code, mv_branch_term_product_sales.net_sales DESC
+                     Sort Method: quicksort  Memory: 36kB
+                     Buffers: shared hit=5
+                     ->  Seq Scan on mv_branch_term_product_sales  (cost=0.00..3.64 rows=164 width=53) (actual time=0.019..0.033 rows=164.00 loops=1)
+                           Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=84
+ Planning Time: 1.775 ms
+ Execution Time: 0.431 ms
+(22 rows)
+

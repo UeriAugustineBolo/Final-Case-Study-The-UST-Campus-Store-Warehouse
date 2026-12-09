@@ -1,0 +1,29 @@
+﻿ALTER TABLE
+DROP TABLE
+CREATE TABLE
+DO
+  watermark_before   |   watermark_after   | rows_picked_up | rows_rejected | rows_deduped | rows_inserted | rows_updated 
+---------------------+---------------------+----------------+---------------+--------------+---------------+--------------
+ 2026-05-16 17:40:59 | 2026-05-19 17:55:34 |            101 |             0 |            0 |           101 |            0
+(1 row)
+
+  stg_order_channel   | stg_rows 
+----------------------+----------
+ (NULL - pre-upgrade) |     9074
+ COUNTER              |       85
+ PREORDER_APP         |       16
+(3 rows)
+
+  mart_order_channel  | fct_rows | net_sales  
+----------------------+----------+------------
+ (NULL - pre-upgrade) |     9244 | 1528161.50
+ COUNTER              |       85 |   10068.00
+ PREORDER_APP         |       16 |    2609.00
+(3 rows)
+
+      receipt_no       | line_no |       sold_at       |  source_updated_at  | product_code | product_key | dim_price_on_sale_date |     valid_from      |      valid_to       | is_current | fact_unit_price | line_amount | order_channel 
+-----------------------+---------+---------------------+---------------------+--------------+-------------+------------------------+---------------------+---------------------+------------+-----------------+-------------+---------------
+ CNT-TYK-20260513-9001 |       1 | 2026-05-13 12:20:11 | 2026-05-18 08:05:30 | CN-0001      |          21 |                  85.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f          |           85.00 |      170.00 | COUNTER
+ CNT-TYK-20260514-9002 |       1 | 2026-05-14 12:21:11 | 2026-05-18 08:05:31 | CN-0012      |          32 |                  20.00 | 2025-07-28 08:00:00 | 2026-05-15 06:00:00 | f          |           20.00 |       40.00 | COUNTER
+(2 rows)
+

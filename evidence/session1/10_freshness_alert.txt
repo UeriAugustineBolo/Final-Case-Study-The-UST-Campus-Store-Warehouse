@@ -1,0 +1,25 @@
+﻿psql : psql:sql/04_tests/03_freshness_alert.sql:11: NOTICE:  table "_freshness_cfg" does not exist, skipping
+At line:19 char:1
++ psql -d campus_store -f sql/04_tests/03_freshness_alert.sql 2>&1 | Ou ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:sql/04_tes...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DROP TABLE
+SELECT 1
+psql:sql/04_tests/03_freshness_alert.sql:63: WARNING:  ALERT [STALE_BRANCH_FEED]: Branch BKS-QPAV (Campus Bookstore 
+Annex, Quadricentennial Pavilion) is STALE as of 2026-05-01 — newest sale: 2026-04-24 (7 days old, threshold > 2 days)
+DO
+ branch_code |                    branch_name                    | newest_sale_date | load_date  | days_old | freshness_status 
+-------------+---------------------------------------------------+------------------+------------+----------+------------------
+ BKS-MAIN    | Campus Bookstore, Main Building                   | 2026-04-30       | 2026-05-01 |        1 | OK
+ BKS-QPAV    | Campus Bookstore Annex, Quadricentennial Pavilion | 2026-04-24       | 2026-05-01 |        7 | STALE
+ CNT-CARP    | Campus Canteen, Multi-Deck Carpark                | 2026-04-30       | 2026-05-01 |        1 | OK
+ CNT-TYK     | Campus Canteen, Tan Yan Kee Student Center        | 2026-04-30       | 2026-05-01 |        1 | OK
+(4 rows)
+
+ alert_id |           raised_at           |    alert_type     | severity | branch_code |                                                                           message                                                                            
+----------+-------------------------------+-------------------+----------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+        1 | 2026-12-08 20:30:06.803218+08 | STALE_BRANCH_FEED | WARNING  | BKS-QPAV    | Branch BKS-QPAV (Campus Bookstore Annex, Quadricentennial Pavilion) is STALE as of 2026-05-01: newest sale was 2026-04-24 (7 days old, threshold is 2 days).
+(1 row)
+

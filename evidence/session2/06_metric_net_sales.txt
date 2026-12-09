@@ -1,0 +1,15 @@
+﻿CREATE VIEW
+ total_lines | total_gross_sales | total_refunds | total_net_sales 
+-------------+-------------------+---------------+-----------------
+        9359 |        1557838.80 |      16244.30 |      1541594.50
+(1 row)
+
+                    branch_name                    | lines | net_sales  
+---------------------------------------------------+-------+------------
+ Campus Bookstore Annex, Quadricentennial Pavilion |  1893 |  576834.00
+ Campus Bookstore, Main Building                   |  1915 |  615484.50
+ Campus Canteen, Multi-Deck Carpark                |  2716 |  170271.00
+ Campus Canteen, Tan Yan Kee Student Center        |  2835 |  179005.00
+ ALL BRANCHES (GRAND TOTAL)                        |  9359 | 1541594.50
+(5 rows)
+

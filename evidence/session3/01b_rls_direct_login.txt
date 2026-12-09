@@ -1,0 +1,10 @@
+﻿ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ mgr_bks_main |         1915 |         615484.50
+(1 row)
+
+ branch_code | rows | net_sales 
+-------------+------+-----------
+ BKS-MAIN    | 1915 | 615484.50
+(1 row)
+

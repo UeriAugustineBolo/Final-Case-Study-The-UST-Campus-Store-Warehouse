@@ -1,0 +1,34 @@
+﻿CREATE TABLE
+CREATE FUNCTION
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+TRUNCATE TABLE
+TRUNCATE TABLE
+DO
+DELETE 0
+INSERT 0 20
+INSERT 0 8780
+INSERT 0 15
+DELETE 0
+INSERT 0 9
+   target_table    |           rule_name            | action_type |                                            problem_desc                                            | rows_touched 
+-------------------+--------------------------------+-------------+----------------------------------------------------------------------------------------------------+--------------
+ int.int_products  | trim_and_upper_product_code    | FIX         | Trimmed whitespace and uppercased product_code (e.g. " BK-0019", "cn-0007")                        |            2
+ int.int_products  | default_empty_category         | FIX         | Replaced empty category with "Uncategorized"                                                       |            2
+ int.int_products  | strip_currency_from_unit_price | FIX         | Removed PHP prefix and thousands commas from unit_price                                            |            2
+ int.int_products  | dedup_product_code             | DEDUP       | Removed duplicate product_code rows after case normalization (cn-0007)                             |            1
+ int.int_customers | uppercase_customer_type        | FIX         | Standardized customer_type to uppercase STUDENT / STAFF                                            |           27
+ int.int_customers | clean_customer_id_number       | FIX         | Trimmed and uppercased student/staff id_number                                                     |            2
+ int.int_customers | dedup_customer_id              | DEDUP       | Removed duplicate customer_id rows (C0021)                                                         |            1
+ int.int_sales     | trim_upper_branch_code         | FIX         | Trimmed spaces and uppercased branch_code                                                          |           95
+ int.int_sales     | trim_upper_product_code        | FIX         | Trimmed spaces and uppercased product_code                                                         |          142
+ int.int_sales     | uppercase_txn_type             | FIX         | Standardized txn_type to uppercase SALE / REFUND                                                   |           94
+ int.int_sales     | standardize_sold_at_dates      | FIX         | Parsed DD-Mon-YYYY and MM/DD/YYYY sold_at formats to timestamp                                     |          221
+ int.int_sales     | strip_currency_from_unit_price | FIX         | Removed PHP prefix and commas from unit_price                                                      |           78
+ int.int_sales     | default_empty_discount_to_zero | FIX         | Defaulted empty discount string to 0.00                                                            |          162
+ int.int_sales     | remove_exact_duplicates        | DEDUP       | Removed identical duplicate receipt lines                                                          |           12
+ int.int_sales     | resolve_conflicting_duplicates | DEDUP       | Kept row with newest updated_at on conflicting duplicate receipt lines                             |            3
+ int.int_sales     | reject_invalid_rows            | REJECT      | Sent rows failing date, branch, product, txn_type, quantity, or line_total checks to rej.rej_sales |           20
+(16 rows)
+

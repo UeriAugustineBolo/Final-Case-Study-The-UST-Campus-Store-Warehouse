@@ -1,0 +1,76 @@
+﻿INSERT 0 1
+INSERT 0 3
+INSERT 0 365
+INSERT 0 4
+UPDATE 0
+UPDATE 0
+INSERT 0 40
+INSERT 0 1
+INSERT 0 75
+ setval 
+--------
+     75
+(1 row)
+
+  dimension_table  | row_count 
+-------------------+-----------
+ mart.dim_branch   |         4
+ mart.dim_customer |        76
+ mart.dim_product  |        40
+ shared.dim_date   |       365
+ shared.dim_term   |         4
+(5 rows)
+
+ term_key | term_code | academic_year |              term_name              | start_date | end_date 
+----------+-----------+---------------+-------------------------------------+------------+----------
+       -1 | NO-TERM   | N/A           | No Term / Outside Academic Calendar |            | 
+(1 row)
+
+ customer_key | customer_id | customer_type | student_id | staff_no 
+--------------+-------------+---------------+------------+----------
+           -1 | UNKNOWN     | UNKNOWN       |            | 
+(1 row)
+
+ term_key | term_code | academic_year |              term_name              | start_date |  end_date  
+----------+-----------+---------------+-------------------------------------+------------+------------
+       -1 | NO-TERM   | N/A           | No Term / Outside Academic Calendar |            | 
+    20251 | 2025-1    | 2025-2026     | First Semester                      | 2025-08-04 | 2025-12-13
+    20252 | 2025-2    | 2025-2026     | Second Semester                     | 2026-01-12 | 2026-05-23
+    20253 | 2025-3    | 2025-2026     | Special Term                        | 2026-06-01 | 2026-07-11
+(4 rows)
+
+ date_key | full_date  | day_name | day_of_week | week_of_year | month_no | month_name | year_month | quarter_no | year_no | is_weekend | is_exam_week | term_key 
+----------+------------+----------+-------------+--------------+----------+------------+------------+------------+---------+------------+--------------+----------
+ 20250801 | 2025-08-01 | Friday   |           5 |           31 |        8 | August     | 2025-08    |          3 |    2025 | f          | f            |       -1
+ 20250802 | 2025-08-02 | Saturday |           6 |           31 |        8 | August     | 2025-08    |          3 |    2025 | t          | f            |       -1
+ 20250803 | 2025-08-03 | Sunday   |           7 |           31 |        8 | August     | 2025-08    |          3 |    2025 | t          | f            |       -1
+ 20250804 | 2025-08-04 | Monday   |           1 |           32 |        8 | August     | 2025-08    |          3 |    2025 | f          | f            |    20251
+ 20250805 | 2025-08-05 | Tuesday  |           2 |           32 |        8 | August     | 2025-08    |          3 |    2025 | f          | f            |    20251
+(5 rows)
+
+ branch_key | branch_code |                    branch_name                    | branch_type |          building          
+------------+-------------+---------------------------------------------------+-------------+----------------------------
+          1 | BKS-MAIN    | Campus Bookstore, Main Building                   | BOOKSTORE   | Main Building
+          2 | BKS-QPAV    | Campus Bookstore Annex, Quadricentennial Pavilion | BOOKSTORE   | Quadricentennial Pavilion
+          3 | CNT-CARP    | Campus Canteen, Multi-Deck Carpark                | CANTEEN     | Multi-Deck Carpark
+          4 | CNT-TYK     | Campus Canteen, Tan Yan Kee Student Center        | CANTEEN     | Tan Yan Kee Student Center
+(4 rows)
+
+ product_key | product_code |          product_name          |  category   | unit_price |     valid_from      | is_current 
+-------------+--------------+--------------------------------+-------------+------------+---------------------+------------
+           1 | BK-0001      | Type A Uniform Polo (Male)     | Uniform     |     650.00 | 2025-07-28 08:00:00 | t
+           2 | BK-0002      | Type A Uniform Blouse (Female) | Uniform     |     620.00 | 2025-07-28 08:00:00 | t
+           3 | BK-0003      | PE Shirt                       | Uniform     |     350.00 | 2025-07-28 08:00:00 | t
+           4 | BK-0004      | PE Jogging Pants               | Uniform     |     480.00 | 2025-07-28 08:00:00 | t
+           5 | BK-0005      | University Lanyard             | Accessories |     120.00 | 2025-07-28 08:00:00 | t
+(5 rows)
+
+ customer_key | customer_id | customer_type | student_id | staff_no 
+--------------+-------------+---------------+------------+----------
+           -1 | UNKNOWN     | UNKNOWN       |            | 
+            1 | C0001       | STUDENT       | S2024064   | 
+            2 | C0002       | STUDENT       | S2024025   | 
+            3 | C0003       | STUDENT       | S2024007   | 
+            4 | C0004       | STUDENT       | S2024036   | 
+(5 rows)
+

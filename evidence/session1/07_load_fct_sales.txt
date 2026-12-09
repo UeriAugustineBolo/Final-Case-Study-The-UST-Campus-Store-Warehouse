@@ -1,0 +1,11 @@
+﻿DO
+ fct_sales_rows 
+----------------
+           8780
+(1 row)
+
+ missing_date_key | missing_term_key | missing_branch_key | missing_product_key | missing_customer_key | wrong_scd2_product_period 
+------------------+------------------+--------------------+---------------------+----------------------+---------------------------
+                0 |                0 |                  0 |                   0 |                    0 |                         0
+(1 row)
+

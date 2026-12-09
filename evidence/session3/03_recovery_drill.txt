@@ -1,0 +1,108 @@
+﻿=== 1. BEFORE BACKUP ===
+ fct_rows | net_sales  
+----------+------------
+     9359 | 1541594.50
+(1 row)
+
+
+=== 2. PG_DUMP BACKUP ===
+Command: pg_dump -Fc -d campus_store -f sql/08_ops/campus_store.dump
+File size: 1150477 bytes (1123.51 KB)
+Backup time: 1434 ms
+
+=== 3. BREAK ON PURPOSE (DROP TABLE mart.fct_sales CASCADE) ===
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to view audit.v_audit_totals
+drop cascades to view mart.v_net_sales
+drop cascades to materialized view mart.mv_branch_term_product_sales
+DROP TABLE
+
+=== 4. RESTORE mart.fct_sales WITH PG_RESTORE ===
+Command: pg_restore -d campus_store -n mart -t fct_sales --no-owner sql/08_ops/campus_store.dump
+Restore time: 552.1 ms
+
+=== 5. CHECK WHAT DROP CASCADE REMOVED (before re-creating) ===
+   fct_sales    | v_net_sales | mv_summary 
+----------------+-------------+------------
+ mart.fct_sales |             | 
+(1 row)
+
+ polname 
+---------
+(0 rows)
+
+
+=== 6. RE-CREATE VIEWS, GRANTS, RLS POLICIES, AND SUMMARY MV ===
+CREATE VIEW
+ total_lines | total_gross_sales | total_refunds | total_net_sales 
+-------------+-------------------+---------------+-----------------
+        9359 |        1557838.80 |      16244.30 |      1541594.50
+(1 row)
+
+                    branch_name                    | lines | net_sales  
+---------------------------------------------------+-------+------------
+ Campus Bookstore Annex, Quadricentennial Pavilion |  1893 |  576834.00
+ Campus Bookstore, Main Building                   |  1915 |  615484.50
+ Campus Canteen, Multi-Deck Carpark                |  2716 |  170271.00
+ Campus Canteen, Tan Yan Kee Student Center        |  2835 |  179005.00
+ ALL BRANCHES (GRAND TOTAL)                        |  9359 | 1541594.50
+(5 rows)
+
+CREATE TABLE
+INSERT 0 4
+DO
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+=== As table owner (postgres - bypasses RLS) ===
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ postgres     |         9359 |        1541594.50
+(1 row)
+
+=== As mgr_bks_main (BKS-MAIN only) ===
+SET
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ mgr_bks_main |         1915 |         615484.50
+(1 row)
+
+ branch_code | rows | net_sales 
+-------------+------+-----------
+ BKS-MAIN    | 1915 | 615484.50
+(1 row)
+
+RESET
+=== As mgr_cnt_carp (CNT-CARP only) ===
+SET
+ current_user | visible_rows | visible_net_sales 
+--------------+--------------+-------------------
+ mgr_cnt_carp |         2716 |         170271.00
+(1 row)
+
+ branch_code | rows | net_sales 
+-------------+------+-----------
+ CNT-CARP    | 2716 | 170271.00
+(1 row)
+
+RESET
+SELECT 164
+ANALYZE
+
+=== 7. AFTER RESTORE TOTALS & RLS CHECK ===
+ fct_rows | net_sales  
+----------+------------
+     9359 | 1541594.50
+(1 row)
+
+DO
+ source_raw_rows | cl_new_rows | re_new_rows | duplicate_rows_removed | rejected_rows | cl_deleted_from_src_rows | expected_fct_rows | fct_sales_rows | row_diff | source_raw_pesos | rejected_pesos | duplicate_pesos_removed | cl_net_pesos | re_new_pesos | expected_fct_gross_pesos | fct_gross_pesos | peso_diff | fct_sale_pesos | fct_refund_pesos | fct_net_sales_pesos 
+-----------------+-------------+-------------+------------------------+---------------+--------------------------+-------------------+----------------+----------+------------------+----------------+-------------------------+--------------+--------------+--------------------------+-----------------+-----------+----------------+------------------+---------------------
+            9175 |         208 |          14 |                     16 |            21 |                        1 |              9359 |           9359 |        0 |       1558426.90 |        6400.00 |                 2860.80 |     24161.00 |       756.00 |               1574083.10 |      1574083.10 |      0.00 |     1557838.80 |         16244.30 |          1541594.50
+(1 row)
+
